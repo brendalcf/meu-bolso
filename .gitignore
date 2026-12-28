@@ -1,0 +1,23 @@
+# Frontend
+node_modules/
+dist/
+
+# Backend
+target/
+*.class
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
