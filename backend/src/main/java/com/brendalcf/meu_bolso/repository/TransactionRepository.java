@@ -7,8 +7,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
-public interface TransactionRepository
-        extends JpaRepository<Transaction, Long> {
+public interface TransactionRepository extends JpaRepository<Transaction, Long> {
 
     List<Transaction> findAllByUserIdOrderByTransactionDateDescIdDesc(
             Long userId);
@@ -18,15 +17,29 @@ public interface TransactionRepository
             Long userId,
             LocalDate start,
             LocalDate end);
-    
-    List<Transaction>
-    findAllByUserIdAndStatusAndDueDateGreaterThanEqualAndDueDateLessThan(
-        Long userId,
-        Transaction.Status status,
-        LocalDate start,
-        LocalDate end);
 
     Optional<Transaction> findByIdAndUserId(
             Long id,
             Long userId);
+
+    List<Transaction>
+        findAllByUserIdAndStatusAndDueDateGreaterThanEqualAndDueDateLessThan(
+            Long userId,
+            Transaction.Status status,
+            LocalDate start,
+            LocalDate end);
+
+    List<Transaction>
+        findAllByUserIdAndCardIdAndStatusAndTransactionDateGreaterThanEqualAndTransactionDateLessThanEqual(
+            Long userId,
+            Long cardId,
+            Transaction.Status status,
+            LocalDate start,
+            LocalDate end);
+
+    List<Transaction>
+        findAllByUserIdAndStatusAndTypeOrderByDueDateAsc(
+            Long userId,
+            Transaction.Status status,
+            Transaction.Type type);
 }
