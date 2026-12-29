@@ -1,0 +1,890 @@
+.dashboard {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 12px 4% 64px;
+}
+
+.dashboard-toolbar,
+.overview-top,
+.balance-headline,
+.section-heading,
+.section-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dashboard-toolbar {
+  margin-bottom: 48px;
+}
+
+.month-selector {
+  color: var(--muted);
+}
+
+.month-selector input {
+  max-width: 230px;
+  color-scheme: dark;
+}
+
+h2 {
+  font-size: 21px;
+  letter-spacing: -.5px;
+}
+
+h3 {
+  font-size: 16px;
+}
+
+.outline-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 15px;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.outline-button:hover {
+  background: var(--surface);
+}
+
+.budget-overview {
+  margin-bottom: 44px;
+}
+
+.income-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.income-button {
+  border: 0;
+  border-bottom: 2px solid var(--accent);
+  background: transparent;
+  color: var(--text);
+  padding: 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+}
+
+.overview-top strong,
+.balance-headline strong {
+  color: var(--accent);
+}
+
+.balance-headline {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.balance-headline h1 {
+  font-size: clamp(32px, 4.6vw, 70px);
+  font-weight: 850;
+  letter-spacing: -2.5px;
+  line-height: 1.1;
+}
+
+.balance-headline p {
+  font-size: clamp(16px, 2vw, 26px);
+}
+
+.budget-bar {
+  display: flex;
+  background: var(--track);
+  gap: 3px;
+  height: 38px;
+  border-radius: 15px;
+  overflow: hidden;
+  margin: 26px 0 18px;
+}
+
+.budget-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px 24px;
+  font-size: 14px;
+}
+
+.budget-legend > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.budget-legend i {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+}
+
+.dashboard-main-grid,
+.dashboard-bottom-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 24px;
+}
+
+.dashboard-main-grid > section,
+.dashboard-bottom-grid > section {
+  min-width: 0;
+}
+
+.section-heading {
+  margin-bottom: 18px;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.category-card {
+  background: var(--surface);
+  border-radius: 22px;
+  padding: 20px;
+  border-top: 4px solid var(--accent);
+  min-width: 0;
+}
+
+.category-card .section-heading {
+  margin: 0 0 24px;
+}
+
+.category-amount strong {
+  font-size: clamp(22px, 2.15vw, 34px);
+  letter-spacing: -.8px;
+}
+
+.category-amount span {
+  font-size: 13px;
+}
+
+.progress-track {
+  background: var(--track);
+  height: 10px;
+  border-radius: 20px;
+  margin: 15px 0;
+  overflow: hidden;
+}
+
+.progress-track div {
+  height: 100%;
+  border-radius: inherit;
+}
+
+.category-card p {
+  font-size: 14px;
+  font-weight: 650;
+  min-height: 20px;
+}
+
+.category-actions,
+.card-actions,
+.goal-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.category-actions {
+  justify-content: flex-end;
+  margin-top: 12px;
+  font-size: 12px;
+}
+
+.wallet-stack {
+  display: grid;
+  gap: 8px;
+}
+
+.wallet-cash,
+.wallet-debit,
+.wallet-credit {
+  border-radius: 22px;
+  color: var(--on-accent);
+  padding: 20px;
+}
+
+.wallet-cash,
+.wallet-debit {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+}
+
+.wallet-cash {
+  background: var(--secondary);
+}
+
+.wallet-debit {
+  background: var(--cream);
+}
+
+.wallet-credit {
+  background: var(--accent);
+}
+
+.wallet-credit .section-heading {
+  align-items: flex-start;
+  font-size: 14px;
+}
+
+.wallet-credit p {
+  margin-top: 28px;
+}
+
+.invoice-amount {
+  display: block;
+  font-size: 32px;
+  margin-top: 6px;
+  letter-spacing: -1px;
+}
+
+.wallet-credit .icon-button {
+  color: var(--on-accent);
+}
+
+.card-actions {
+  justify-content: flex-end;
+}
+
+.simulator {
+  background: var(--surface);
+  border-radius: 22px;
+  margin-top: 16px;
+  padding: 20px;
+}
+
+.simulator .section-heading strong {
+  font-size: 24px;
+}
+
+.simulator input[type="range"] {
+  padding: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.simulator-options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  margin: 18px 0;
+}
+
+.simulator-options button {
+  border-radius: 9px;
+  padding: 10px 4px;
+}
+
+.simulator p {
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.warning {
+  color: var(--warning);
+}
+
+.dashboard-bottom-grid {
+  border-top: 1px solid var(--border);
+  margin-top: 36px;
+  padding-top: 32px;
+}
+
+.reminders-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.reminder-card {
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px;
+  display: grid;
+  gap: 7px;
+}
+
+.reminder-card > strong {
+  font-size: 26px;
+  color: var(--accent);
+}
+
+.reminder-card small {
+  color: var(--muted);
+}
+
+.reminder-card small.warning {
+  color: var(--warning);
+}
+
+.goals-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.goal-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.goal-ring {
+  min-width: 65px;
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.goal-ring span {
+  background: var(--bg);
+  width: 51px;
+  height: 51px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 750;
+  font-size: 14px;
+}
+
+.goal-card p,
+.goal-card small {
+  font-size: 12px;
+  display: block;
+  margin-top: 4px;
+}
+
+.transactions-section {
+  margin-top: 36px;
+  border-top: 1px solid var(--border);
+  padding-top: 32px;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.transactions-section table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.transactions-section th,
+.transactions-section td {
+  padding: 15px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.transactions-section th {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.table-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.empty-state {
+  padding: 22px;
+  color: var(--muted);
+  border-radius: 16px;
+  border: 1px dashed var(--border);
+  margin-top: 8px;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .58);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  z-index: 100;
+}
+
+.modal-panel {
+  width: min(480px, 100%);
+  max-height: 90dvh;
+  overflow-y: auto;
+  border-radius: 24px;
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 80px #0003;
+}
+
+.modal-panel form {
+  display: grid;
+  gap: 16px;
+}
+
+.modal-panel input[type="color"] {
+  height: 48px;
+  padding: 4px;
+}
+
+.modal-panel input,
+.modal-panel select {
+  color-scheme: dark;
+}
+
+@media (max-width: 1050px) {
+  .dashboard-main-grid,
+  .dashboard-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-toolbar {
+    margin-bottom: 24px;
+    align-items: flex-end;
+  }
+
+  .overview-top, .balance-headline {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .balance-headline h1 {
+    letter-spacing: -1px;
+  }
+
+  .category-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading {
+    flex-wrap: wrap;
+  }
+
+  .section-actions {
+    flex-wrap: wrap;
+  }
+
+  .reminders-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .goals-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-panel {
+    padding: 19px;
+  }
+
+  .budget-legend {
+    font-size: 12px;
+  }
+}
+
+.wallet-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  isolation: isolate;
+}
+
+.wallet-stack > article {
+  position: relative;
+  border-radius: 22px;
+}
+
+.wallet-stack > article + article {
+  margin-top: -18px;
+  box-shadow: 0 -6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.wallet-stack > article:not(:last-child) {
+  padding-bottom: 36px;
+}
+
+.wallet-cash,
+.wallet-debit {
+  min-height: 76px;
+  align-items: flex-start;
+}
+
+.wallet-stack > .wallet-credit {
+  padding: 0;
+  overflow: hidden;
+}
+
+.wallet-stack > .wallet-credit:not(:last-child) {
+  padding-bottom: 20px;
+}
+
+.wallet-credit-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 18px 20px;
+  border: none;
+  background: transparent;
+  color: var(--on-accent);
+  text-align: left;
+}
+
+.wallet-card-name {
+  display: grid;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.wallet-card-name strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wallet-card-name small {
+  opacity: 0.75;
+  font-weight: 500;
+}
+
+.wallet-card-preview {
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+.wallet-credit-toggle svg {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.chevron-open {
+  transform: rotate(180deg);
+}
+
+.wallet-credit-details {
+  padding: 4px 20px 20px;
+}
+
+.wallet-credit-details[hidden] {
+  display: none;
+}
+
+.wallet-credit-details p {
+  margin-top: 8px;
+}
+
+.wallet-due-date {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.wallet-credit {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.wallet-credit::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: 0;
+  width: 40%;
+  height: 200%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.08),
+    rgba(255, 255, 255, 0.55),
+    rgba(255, 255, 255, 0.08),
+    transparent
+  );
+
+  transform: translateX(-180%) skewX(-20deg);
+  pointer-events: none;
+  z-index: 2;
+  animation: none;
+}
+
+.wallet-credit:hover::after {
+  animation: card-shine 0.9s ease-in-out forwards;
+}
+
+@keyframes card-shine {
+  from {
+    transform: translateX(-180%) skewX(-20deg);
+  }
+
+  to {
+    transform: translateX(400%) skewX(-20deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wallet-credit:hover::after {
+    animation: none;
+  }
+}
+
+/* Acabamento premium dos cartões */
+
+.wallet-cash {
+  --glass-start: #e0eaf4;
+  --glass-middle: #b6c8dc;
+  --glass-end: #8b9fb9;
+}
+
+.wallet-debit {
+  --glass-start: #fff5e4;
+  --glass-middle: #e1d4bd;
+  --glass-end: #b4a691;
+}
+
+.wallet-credit {
+  --glass-start: #f8dce5;
+  --glass-middle: #d8adbc;
+  --glass-end: #937080;
+}
+
+/* Cartão de crédito no tema azul */
+
+.app[data-theme="blue"] .wallet-credit {
+  --glass-start: #e0eaf4;
+  --glass-middle: #adc9e5;
+  --glass-end: #7289a8;
+}
+
+.wallet-stack > article {
+  background:
+    linear-gradient(
+      120deg,
+      rgba(255, 255, 255, 0.25),
+      transparent 45%
+    ),
+    linear-gradient(
+      135deg,
+      var(--glass-start) 0%,
+      var(--glass-middle) 45%,
+      var(--glass-end) 100%
+    );
+
+  border: 1px solid rgba(255, 255, 255, 0.45);
+
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.7),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.12),
+    0 8px 20px rgba(0, 0, 0, 0.20);
+}
+
+.wallet-stack > article + article {
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.6),
+    0 -6px 18px rgba(0, 0, 0, 0.18);
+}
+
+.wallet-credit {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    filter 0.3s ease;
+}
+
+@media (hover: hover) {
+  .wallet-credit:hover {
+    transform: translateY(-5px);
+    filter: brightness(1.04);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.65),
+      0 12px 25px rgba(0, 0, 0, 0.24);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wallet-credit {
+    transition: none;
+  }
+
+  .wallet-credit:hover {
+    transform: none;
+  }
+}
+
+.category-card,
+.simulator {
+  background: var(--surface);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.category-card {
+  border-radius: 18px;
+}
+
+.balance-headline h1 {
+  font-weight: 750;
+  font-size: clamp(32px, 4.2vw, 62px);
+  letter-spacing: -2px;
+}
+
+.outline-button {
+  font-weight: 500;
+}
+
+.reminder-card {
+  background: var(--surface);
+}
+
+.balance-headline h1 {
+  background: linear-gradient(
+    110deg,
+    var(--text) 0%,
+    var(--text) 45%,
+    var(--accent) 100%
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.category-card,
+.simulator,
+.reminder-card {
+  background: linear-gradient(
+    145deg,
+    #252D38 0%,
+    var(--surface) 65%,
+    #191F28 100%
+  );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 6px 20px rgba(0, 0, 0, 0.15);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+@media (hover: hover) {
+  .category-card:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.10),
+      0 12px 25px rgba(0, 0, 0, 0.24);
+  }
+}
+
+.progress-track > div {
+  transform-origin: left;
+  animation: progress-reveal 0.7s ease-out both;
+  transition: width 0.4s ease;
+}
+
+@keyframes progress-reveal {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.modal-backdrop {
+  animation: modal-fade 0.18s ease-out;
+}
+
+.modal-panel {
+  animation: modal-enter 0.25s ease-out;
+}
+
+@keyframes modal-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .category-card,
+  .progress-track > div,
+  .modal-backdrop,
+  .modal-panel {
+    animation: none;
+    transition: none;
+  }
+
+  .category-card:hover {
+    transform: none;
+  }
+}
+
+.dashboard-greeting {
+  font-size: clamp(24px, 2.5vw, 36px);
+  font-weight: 650;
+  letter-spacing: -1px;
+  margin-bottom: 20px;
+  color: var(--text);
+}
+
+.folga-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.folga-brand-name {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -1.8px;
+  line-height: 1;
+}
+
+.folga-brand-description {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+  opacity: 0.65;
+  line-height: 1.4;
+}
