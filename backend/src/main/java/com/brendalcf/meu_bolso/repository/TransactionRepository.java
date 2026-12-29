@@ -18,6 +18,13 @@ public interface TransactionRepository
             Long userId,
             LocalDate start,
             LocalDate end);
+    
+    List<Transaction>
+    findAllByUserIdAndStatusAndDueDateGreaterThanEqualAndDueDateLessThan(
+        Long userId,
+        Transaction.Status status,
+        LocalDate start,
+        LocalDate end);
 
     Optional<Transaction> findByIdAndUserId(
             Long id,
