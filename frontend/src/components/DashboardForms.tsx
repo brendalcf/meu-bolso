@@ -29,6 +29,17 @@ export default function DashboardForms({
   draft, api, month, data, cards, onClose, onSaved
 }: Props) {
   const transaction = draft.kind === 'transaction' ? draft.item : undefined
+  const now = new Date()
+
+const today = [
+  now.getFullYear(),
+  String(now.getMonth() + 1).padStart(2, '0'),
+  String(now.getDate()).padStart(2, '0')
+].join('-')
+
+const defaultDate = month === today.slice(0, 7)
+  ? today
+  : `${month}-01`
 
   const [type, setType] = useState(transaction?.type || 'EXPENSE')
   const [method, setMethod] = useState(transaction?.paymentMethod || 'PIX')
@@ -264,7 +275,7 @@ export default function DashboardForms({
             )}
             <label>Data
               <input name="date" type="date" required
-                defaultValue={transaction?.transactionDate || month + '-01'} />
+                defaultValue={transaction?.transactionDate || defaultDate} />
             </label>
             <label>Status
               <select value={status}
@@ -276,7 +287,7 @@ export default function DashboardForms({
             {status === 'PENDING' && (
               <label>Vencimento
                 <input name="dueDate" type="date" required
-                  defaultValue={transaction?.dueDate || month + '-01'} />
+                  defaultValue={transaction?.dueDate || defaultDate} />
               </label>
             )}
           </>}

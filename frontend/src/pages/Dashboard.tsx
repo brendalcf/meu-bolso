@@ -1,5 +1,16 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Plus, Pencil, Trash2, ChevronDown } from 'lucide-react'
+import {
+  Plus,
+  Pencil,
+  Trash2,
+  ChevronDown,
+  LayoutGrid,
+  ArrowLeftRight,
+  Wallet,
+  Target,
+  ArrowDownLeft,
+  ArrowUpRight
+} from 'lucide-react'
 import { createApi, errorMessage } from '../services/api'
 import type {
   DashboardData, Card, Reminder, FinancialGoal, Transaction
@@ -51,6 +62,7 @@ export default function Dashboard({
   const [draft, setDraft] = useState<Draft | null>(null)
   const [purchase, setPurchase] = useState(0)
   const [openCardId, setOpenCardId] = useState<number | null>(null)
+  const [activeNav, setActiveNav] = useState('inicio')
 
   const [year, monthNumber] = month.split('-').map(Number)
 
@@ -87,6 +99,17 @@ export default function Dashboard({
     return () => { active = false }
   }, [api, month, referenceDate, key])
 
+  function navigateTo(section: string) {
+  setActiveNav(section)
+
+  document.getElementById(section)?.scrollIntoView({
+    behavior: window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches ? 'auto' : 'smooth',
+    block: 'start'
+  })
+}
+
   function refresh() {
     setRevision(r => r + 1)
     setDraft(null)
@@ -118,6 +141,19 @@ export default function Dashboard({
   }
 
   const { budget: b, cards, reminders, goals, transactions } = snapshot
+  const groupedTransactions = transactions.reduce<
+  Record<string, Transaction[]>
+>((groups, transaction) => {
+  const date = transaction.transactionDate
+
+  if (!groups[date]) {
+    groups[date] = []
+  }
+
+  groups[date].push(transaction)
+
+  return groups
+}, {})
   const methods = b.expensesByPaymentMethod
   const pixAndCash = methods.PIX + methods.CASH
 
@@ -152,7 +188,7 @@ export default function Dashboard({
       {actionError && <p role="alert" className="error-message">{actionError}</p>}
 
 
-      <section className="budget-overview">
+      <section id="inicio" className="budget-overview">
 
   <h2 className="dashboard-greeting">
     Olá, {userName.trim().split(/\s+/)[0]}!
@@ -271,7 +307,7 @@ export default function Dashboard({
           </div>
         </section>
 
-        <section>
+        <section id="carteira">
           <div className="section-heading">
             <h2>Sua carteira</h2>
             <button className="outline-button"
@@ -410,7 +446,7 @@ export default function Dashboard({
           </div>
         </section>
 
-        <section>
+        <section id="metas">
           <div className="section-heading">
             <h2>Seus planos</h2>
             <button className="outline-button"
@@ -449,7 +485,7 @@ export default function Dashboard({
         </section>
       </div>
 
-      <section className="transactions-section">
+      <section id="gastos" className="transactions-section">
         <div className="section-heading">
           <h2>Seus lançamentos</h2>
           <button className="outline-button"
@@ -457,6 +493,97 @@ export default function Dashboard({
             <Plus size={16} /> Lançamento
           </button>
         </div>
+
+        <div className="mobile-transactions">
+  {Object.entries(groupedTransactions)
+    .sort(([a], [b]) => b.localeCompare(a))
+    .map(([date, items]) => (
+      <div className="transaction-group" key={date}>
+
+        <h3 className="transaction-date">
+          {shortDate(date)}
+        </h3>
+
+        {items.map(t => {
+          const category = b.categories.find(
+            c => c.categoryId === t.categoryId
+          )
+
+          const isExpense = t.type === 'EXPENSE'
+
+          return (
+            <article className="mobile-transaction" key={t.id}>
+
+              <div className="transaction-symbol">
+                {isExpense
+                  ? <ArrowUpRight size={21} />
+                  : <ArrowDownLeft size={21} />}
+              </div>
+
+              <div className="transaction-info">
+                <strong>{t.description}</strong>
+                <small className="transaction-category">
+                  <i
+                  className="transaction-category-dot"
+                  style={{
+                    background: category?.color || 'var(--accent)'
+                  }}
+                  />
+                  {category?.name || 'Sem categoria'}
+                </small>
+              </div>
+
+              <strong className={
+                isExpense
+                  ? 'transaction-value expense'
+                  : 'transaction-value income'
+              }>
+                {isExpense ? '−' : '+'} {money(t.amount)}
+              </strong>
+
+              <div className="transaction-footer">
+
+                <span className="transaction-status">
+                  {t.status === 'CONFIRMED'
+                    ? 'Confirmado'
+                    : 'Pendente'}
+                </span>
+
+                <div className="transaction-actions">
+                  <button
+                    type="button"
+                    className="icon-button"
+                    aria-label={`Editar ${t.description}`}
+                    onClick={() =>
+                      setDraft({ kind: 'transaction', item: t })
+                    }
+                  >
+                    <Pencil size={16} />
+                  </button>
+
+                  <button
+                    type="button"
+                    className="icon-button"
+                    aria-label={`Excluir ${t.description}`}
+                    onClick={() => remove('/transactions/' + t.id)}
+                  >
+                    <Trash2 size={16} />
+                  </button>
+                </div>
+
+              </div>
+            </article>
+          )
+        })}
+      </div>
+    ))}
+
+  {!transactions.length && (
+    <p className="empty-state">
+      Nenhum lançamento neste mês.
+    </p>
+  )}
+</div>
 
         <div className="table-wrapper">
           <table>
@@ -495,6 +622,57 @@ export default function Dashboard({
           {!transactions.length && <p className="empty-state">Nenhum lançamento neste mês.</p>}
         </div>
       </section>
+
+      {!draft && (
+  <nav className="mobile-nav" aria-label="Navegação principal">
+
+    <button
+      type="button"
+      className={activeNav === 'inicio' ? 'active' : ''}
+      onClick={() => navigateTo('inicio')}
+    >
+      <LayoutGrid size={23} />
+      <span>Início</span>
+    </button>
+
+    <button
+      type="button"
+      className={activeNav === 'gastos' ? 'active' : ''}
+      onClick={() => navigateTo('gastos')}
+    >
+      <ArrowLeftRight size={23} />
+      <span>Gastos</span>
+    </button>
+
+    <button
+      type="button"
+      className="mobile-nav-add"
+      aria-label="Nova compra"
+      onClick={() => setDraft({ kind: 'transaction' })}
+    >
+      <Plus size={28} />
+    </button>
+
+    <button
+      type="button"
+      className={activeNav === 'carteira' ? 'active' : ''}
+      onClick={() => navigateTo('carteira')}
+    >
+      <Wallet size={23} />
+      <span>Carteira</span>
+    </button>
+
+    <button
+      type="button"
+      className={activeNav === 'metas' ? 'active' : ''}
+      onClick={() => navigateTo('metas')}
+    >
+      <Target size={23} />
+      <span>Metas</span>
+    </button>
+
+  </nav>
+)}
 
       {draft && (
         <DashboardForms

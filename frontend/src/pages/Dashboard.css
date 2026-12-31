@@ -888,3 +888,413 @@ h3 {
   opacity: 0.65;
   line-height: 1.4;
 }
+
+/* Navegação inferior mobile */
+
+.mobile-nav {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .dashboard {
+    padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .mobile-nav {
+    position: fixed;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    left: 12px;
+    right: 12px;
+    z-index: 100;
+
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: center;
+
+    padding: 12px 6px;
+    background: rgba(21, 28, 37, 0.96);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  }
+
+  .mobile-nav button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    min-height: 48px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #AAB4C0;
+    font-family: inherit;
+    cursor: pointer;
+    transition: color 0.2s ease;
+  }
+
+  .mobile-nav button span {
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .mobile-nav button.active {
+    color: var(--accent);
+  }
+
+  .mobile-nav .mobile-nav-add {
+    width: 52px;
+    height: 52px;
+    justify-self: center;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #242028;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  }
+
+  .mobile-nav button:active {
+    transform: scale(0.94);
+  }
+
+  .mobile-nav button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  #inicio,
+  #gastos,
+  #carteira,
+  #metas {
+    scroll-margin-top: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-toolbar > .primary-button {
+    display: none;
+  }
+
+  .dashboard-toolbar {
+    margin-bottom: 28px;
+  }
+
+  .month-selector {
+    width: 100%;
+  }
+
+  .month-selector input {
+    width: 100%;
+  }
+
+  .folga-brand-description {
+    display: none;
+  }
+
+  .folga-brand-name {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 600px) {
+  .mobile-nav button span {
+    font-size: 12px;
+  }
+
+  .mobile-nav button:not(.mobile-nav-add) svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .mobile-nav .mobile-nav-add {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+/* Resumo financeiro mobile */
+
+@media (max-width: 600px) {
+  .dashboard-greeting {
+    font-size: 26px;
+    letter-spacing: -0.9px;
+    margin-bottom: 22px;
+  }
+
+  .overview-top {
+    gap: 12px;
+  }
+
+  .balance-headline {
+    gap: 6px;
+    margin-top: 24px;
+    margin-bottom: 20px;
+  }
+
+  .balance-headline h1 {
+    font-size: clamp(28px, 8vw, 38px);
+    line-height: 1.15;
+    letter-spacing: -1.6px;
+  }
+
+  .balance-headline p {
+    font-size: 14px;
+  }
+
+  .balance-headline p strong {
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  .budget-bar {
+    height: 28px;
+    border-radius: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .budget-legend {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 12px;
+    margin-top: 20px;
+  }
+
+  .budget-legend > div {
+    display: grid;
+    grid-template-columns: 10px minmax(0, 1fr);
+    align-items: center;
+    gap: 5px 8px;
+  }
+
+  .budget-legend > div span {
+    font-size: 12px;
+  }
+
+  .budget-legend > div strong {
+    grid-column: 2;
+    font-size: 14px;
+    font-weight: 600;
+  }
+}
+
+/* Lançamentos mobile */
+
+.mobile-transactions {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .transactions-section .table-wrapper {
+    display: none;
+  }
+
+  .mobile-transactions {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .transaction-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .transaction-date {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+    margin: 0 0 4px;
+  }
+
+  .mobile-transaction {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 14px;
+
+    background: linear-gradient(
+      145deg,
+      #252D38,
+      var(--surface) 70%
+    );
+
+    border: 1px solid var(--border);
+    border-radius: 16px;
+  }
+
+  .transaction-symbol {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.055);
+    color: var(--accent);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .transaction-category {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.transaction-category-dot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  opacity: 0.65;
+}
+
+  .transaction-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 4px;
+  }
+
+  .transaction-info strong {
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .transaction-info small {
+    font-size: 12px;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+
+  .transaction-value {
+    font-size: 13px;
+    font-weight: 650;
+    text-align: right;
+  }
+
+  .transaction-value.expense {
+    color: var(--text);
+  }
+
+  .transaction-value.income {
+    color: #B1C39D;
+  }
+
+  .transaction-footer {
+    grid-column: 2 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    padding-top: 6px;
+    border-top: 1px solid var(--border);
+  }
+
+  .transaction-status {
+    color: var(--muted);
+    font-size: 11px;
+  }
+
+  .transaction-actions {
+    display: flex;
+    gap: 4px;
+  }
+
+  .transaction-actions .icon-button {
+    min-width: 44px;
+    min-height: 44px;
+    display: grid;
+    place-items: center;
+  }
+}
+
+/* Formulários mobile — Bottom sheet */
+
+@media (max-width: 600px) {
+  .modal-backdrop {
+    align-items: end;
+    justify-items: stretch;
+    padding: 0;
+    z-index: 200;
+  }
+
+  .modal-panel {
+    width: 100%;
+    box-sizing: border-box;
+    max-height: 90vh;
+    max-height: 90dvh;
+
+    padding: 16px 22px;
+    padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+
+    border-radius: 28px 28px 0 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    animation: bottom-sheet-enter 0.3s ease-out both;
+  }
+
+  .modal-panel::before {
+    content: '';
+    display: block;
+    width: 36px;
+    height: 4px;
+    margin: 0 auto 22px;
+    border-radius: 10px;
+    background: var(--muted);
+    opacity: 0.4;
+  }
+
+  .modal-panel .section-heading {
+    margin-bottom: 24px;
+  }
+
+  .modal-panel .section-heading h2 {
+    font-size: 22px;
+    letter-spacing: -0.6px;
+  }
+
+  .modal-panel input,
+  .modal-panel select {
+    font-size: 16px;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 46px;
+  }
+
+  .modal-panel .primary-button {
+    width: 100%;
+    min-height: 52px;
+    margin-top: 8px;
+    border-radius: 16px;
+  }
+
+  .modal-panel .icon-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+@keyframes bottom-sheet-enter {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) and (prefers-reduced-motion: reduce) {
+  .modal-panel {
+    animation: none;
+  }
+}
